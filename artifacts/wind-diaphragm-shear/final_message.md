@@ -1,0 +1,24 @@
+The delegated lateral design package for **Building A2 (Northern Divide Data Campus)** has been completed and packaged into:
+
+* [`submission.zip`](file:///filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip) (218 KB), containing the exact five required submittal files at the archive root:
+  1. `lateral_schedule.xlsx` — all 9 required worksheets (`DeckZones`, `ChordSchedule`, `Piers`, `ShearWalls`, `Diaphragm`, `Chords`, `Drift`, `Convergence`, `Cost`) with exact template headers and zero blank/placeholder cells.
+  2. `diaphragm_plan.dxf` — plan drawings on the building grid in feet with all 7 required layers (`S-DIAP-SHEAR`, `S-DIAP-ZONE`, `S-WALL-REAC`, `S-CHRD`, `S-COLL`, `S-ANNO-TEXT`, `S-GRID`), both `TRANSVERSE` (W01) and `LONGITUDINAL` (W07) plans, and explicit ASD (`0.6W`) load basis notes.
+  3. `constraint_register.xlsx` — sheet `Register` with 100 verified rows covering all governing issued documents and clauses (zero superseded/archive citations, `<= 8` numbers per row).
+  4. `calculations.pdf` — 7-page 8.5 × 11 portrait calculation package with ASD load basis headers, wind pressures, parapet/screen wall cantilever transfer, pier take-off, `VE-1` verification, `L1`/`L2`/`L3` mesh convergence, diaphragm shear heatmaps, deck/chord/connection checks, and cost summary.
+  5. `design_basis.md` — Markdown narrative containing both required `Spec 01 33 00` Section 1.6 tables and prose resolving all conflicts between issued and archived documents.
+
+### Key Engineering Results (ASD, `0.6W`, Mesh Level `L2`)
+
+* **Wind Parameters:** `V = 115 mph` (Risk Category III, Exposure C, `Kd = 0.85`), `Kzt = 1.19` (`TS-2026-02`), `Ke = 0.8671` (`z_g = 3940.0 ft` from `ALTA-2025-77`), `q_h = 28.75 psf` (`h = 28.00 ft`), `q_p(31 ft) = 29.37 psf`, `q_p(36 ft) = 30.31 psf` (north mechanical screen wall panels `N108`–`N111` per `SR-2026-118`, PLY scan, and 2026 IFC).
+* **As-Built Geometry & Piers:** L-shaped roof (`39,600 sf` net after 60 × 40 ft NE generator yard notch and 40 × 30 ft mechanical well), 63 perimeter panels yielding **73 active cantilever piers** after incorporating the as-built field-cut opening in panel **`S14`** (`2.50 ft` active leg `S14-1`; `1.50 ft < 2.0 ft` right leg neglected per `EOR-NDDC-A2-S01` Sec. 5.4).
+* **DIAPH-MT 1.0 Verification & Convergence:** Exact match to all 7 published `VE-1` benchmark quantities (`240` elements / `273` nodes, `10.00 k` reactions, `185.2 plf`, `2.57 k`, `0.1669 in`). Building A2 `L2` (`H = 5.0 ft`, `1,584` elements) to `L3` (`H = 2.5 ft`, `6,336` elements) change in `W01` wall line `W` reaction is **`0.157%`** (`<= 5%` limit).
+* **Roof Deck Zones (4 distinct types `<= 4` cap):** `D22-36/4-2` (`Z21, Z22, Z31, Z32, Z41, Z42`; `Z22` `G'` adjusted by `1.15×` for `4'-0"` span, capacity unchanged), `D22-36/4-4` (`Z11, Z13, Z23`), `D22-36/7-4` (`Z33, Z43`), and `D18-36/7-4` (`Z12`). Max deck shear DCR = **`0.900`** (`omega_d = 2.35`).
+* **Chords & Collectors (12 lines):** `C-E2 = PL12x1` (distributes re-entrant corner drag across `E201`–`E204` so `E201` stays below its `14.00 k` B1 base shear cap at `13.65 k`), `C-N1 = PL5x1/2`, all other 10 lines `PL3x3/8`. Max chord/collector DCR = **`0.563`**.
+* **Deflections, Drift & Connections:** Max diaphragm deflection = **`0.5393 in`** (`<= 0.55 in`); max pier drift = **`0.048 in`** (`<= 0.84 in`, `h/400`); max B1 panel base shear DCR = **`0.975`**; **`199`** E1 embeds (satisfying both `<= 8'-0"` O.C. spacing and `4.20 k` ASD capacity); **`12`** panels with T1 base tie-downs (`0.6D + 0.6W` on gross panel area).
+* **Governing Wall Line Scenarios:** `S: W06`, `E: W05`, `N1: W07`, `W: W01`, `N2: W08`, `E2: W01`.
+* **Total Installed Cost:** **`$222,137.44`** (Deck `$135,122.00` + Chords/Collectors `$20,800.44` + E1 Embeds `$36,815.00` + T1 Tie-Downs `$29,400.00`), `$87,862.56` below the `$310,000` cap (`OBD-NDDC-A2` Sec. 4.7).
+
+### Key Modeling Notes & Assumptions
+* **E1 embed spacing:** Conservative fencepost spacing `max(2, ceil(L/8) + 1)` was applied alongside the `V_panel / 4.20` shear requirement so both center-to-center spacing (`L/(n-1) <= 8 ft`) and average spacing (`L/n <= 8 ft`) are satisfied on every panel.
+* **Wall line `E2` normal orientation:** `NDDC-A2_Federated_Model_2026.ifc`, `Roof_Line_Scan_2026-08-14.ply`, and `WT-2026-07_Cp_by_azimuth.csv` consistently define `E2`'s outward normal as `(-1, 0)` (inward normal `(+1, 0)`), which was maintained consistently in `DIAPH-MT 1.0`.
+* **Independent audit:** Unzipping `output/submission.zip` and re-running `DIAPH-MT 1.0` solely from the submitted schedules reproduced every reported shear, reaction, chord force, and deflection within rounding precision (`<= 0.005 kips / 0.005 plf / 0.00005 in`).
